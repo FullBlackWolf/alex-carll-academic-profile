@@ -92,6 +92,86 @@
     });
   });
 
+  const setupCarousel = carousel => {
+    const track = carousel.querySelector('.carousel-track');
+    const viewport = carousel.querySelector('.carousel-viewport');
+    const slides = [...track.children];
+    const previous = carousel.querySelector('[data-carousel-prev]');
+    const next = carousel.querySelector('[data-carousel-next]');
+    const current = carousel.querySelector('[data-carousel-current]');
+    const total = carousel.querySelector('[data-carousel-total]');
+    const dotsWrap = carousel.querySelector('[data-carousel-dots]');
+    let activeIndex = 0;
+    let touchStartX = null;
+    let suppressClick = false;
+
+    total.textContent = String(slides.length).padStart(2, '0');
+
+    const dots = slides.map((slide, index) => {
+      const dot = document.createElement('button');
+      dot.className = 'carousel-dot';
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+      dot.addEventListener('click', () => moveTo(index));
+      dotsWrap.appendChild(dot);
+      return dot;
+    });
+
+    const moveTo = index => {
+      activeIndex = (index + slides.length) % slides.length;
+      track.style.transform = `translate3d(-${activeIndex * 100}%, 0, 0)`;
+      current.textContent = String(activeIndex + 1).padStart(2, '0');
+
+      slides.forEach((slide, slideIndex) => {
+        const isActive = slideIndex === activeIndex;
+        slide.classList.toggle('is-active', isActive);
+        slide.setAttribute('aria-hidden', String(!isActive));
+        slide.toggleAttribute('inert', !isActive);
+      });
+
+      dots.forEach((dot, dotIndex) => {
+        const isActive = dotIndex === activeIndex;
+        dot.classList.toggle('is-active', isActive);
+        dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+      });
+    };
+
+    previous.addEventListener('click', () => moveTo(activeIndex - 1));
+    next.addEventListener('click', () => moveTo(activeIndex + 1));
+
+    carousel.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      moveTo(activeIndex + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+
+    viewport.addEventListener('touchstart', event => {
+      touchStartX = event.changedTouches[0].clientX;
+      suppressClick = false;
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', event => {
+      if (touchStartX === null) return;
+      const distance = event.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(distance) < 45) return;
+      suppressClick = true;
+      moveTo(activeIndex + (distance < 0 ? 1 : -1));
+      window.setTimeout(() => { suppressClick = false; }, 400);
+    }, { passive: true });
+
+    viewport.addEventListener('click', event => {
+      if (!suppressClick) return;
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClick = false;
+    }, true);
+
+    moveTo(0);
+  };
+
+  document.querySelectorAll('[data-carousel]').forEach(setupCarousel);
+
   if (window.matchMedia('(pointer: fine)').matches && !reducedMotion) {
     const dot = document.querySelector('.cursor-dot');
     const ring = document.querySelector('.cursor-ring');

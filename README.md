@@ -8,7 +8,7 @@ A responsive academic profile for Alex P. Carll, PhD, MSPH, focused on cardiovas
 - Carll Lab and University of Louisville branding
 - Animated ECG and physiologic signal canvases
 - Context-aware cursor with heartbeat click response
-- Scroll reveals, animated metrics, publication filters, and responsive navigation
+- Scroll reveals, animated metrics, publication filters, and responsive research/media carousels
 - Reduced-motion support, keyboard navigation, semantic landmarks, and accessible labels
 - Zero-framework static build suitable for GitHub Pages
 
