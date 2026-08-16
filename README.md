@@ -28,4 +28,4 @@ Academic information is compiled from public University of Louisville records an
 - [University profile](https://profiles.louisville.edu/alex.carll)
 - [ORCID](https://orcid.org/0000-0003-1832-3070)
 
-University and laboratory marks remain the property of their respective owners. The conceptual hero artwork is decorative and must not be interpreted as a diagnostic or anatomical reference.
+Selected research figures are displayed unchanged from the cited open-access papers under their respective Creative Commons licenses. University and laboratory marks remain the property of their respective owners. The conceptual hero artwork is decorative and must not be interpreted as a diagnostic or anatomical reference.
